@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playwright Locators Practice Playground</title>
+<meta name="description" content="Practice all Playwright built-in locators: getByRole, getByText, getByLabel, getByPlaceholder, getByAltText, getByTitle, getByTestId">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">🎭 Playwright Locators Playground</div>
+  <nav aria-label="Main">
+    <a href="#role">getByRole</a>
+    <a href="#text">getByText</a>
+    <a href="#label">getByLabel</a>
+    <a href="#placeholder">getByPlaceholder</a>
+    <a href="#alttext">getByAltText</a>
+    <a href="#title">getByTitle</a>
+    <a href="#testid">getByTestId</a>
+    <a href="#tasks">Practice Tasks</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Playwright Locators Practice</h1>
+    <p>One page to practice every recommended built-in locator. Open your Playwright test, point it at this URL, and try each example below.</p>
+    <p><strong>Tip:</strong> Run <code>npx playwright codegen &lt;this-url&gt;</code> and click around — Codegen will generate these exact locators for you.</p>
+    <div class="hero-actions">
+      <button type="button" id="hero-start-btn">Start Practicing</button>
+      <a href="#tasks" role="button" class="btn-link">View Practice Tasks</a>
+    </div>
+    <div id="hero-message" aria-live="polite"></div>
+  </section>
+
+  <!-- 1. getByRole -->
+  <section id="role" class="card" aria-labelledby="role-heading">
+    <h2 id="role-heading">1. getByRole() — by accessibility role</h2>
+    <p class="hint"><code>page.getByRole('button', { name: 'Submit Order' })</code> · <code>page.getByRole('heading', { name: '...' })</code> · <code>page.getByRole('link', { name: '...' })</code></p>
+
+    <h3>Buttons, Links &amp; Headings</h3>
+    <div class="row">
+      <button type="button" id="click-me-btn">Click Me</button>
+      <button type="button" id="save-btn">Save Changes</button>
+      <button type="button" disabled>Disabled Button</button>
+      <a href="#role">Visit Role Section</a>
+      <a href="https://playwright.dev" target="_blank" rel="noopener">Playwright Docs</a>
+    </div>
+    <p id="click-result" aria-live="polite"></p>
+
+    <h3>Textbox, Checkbox, Radio, Combobox</h3>
+    <div class="grid">
+      <div>
+        <label for="role-name">Your Name</label>
+        <input id="role-name" type="text" autocomplete="name">
+      </div>
+      <div>
+        <label for="role-email">Email Address</label>
+        <input id="role-email" type="email">
+      </div>
+      <div>
+        <label for="role-age">Age</label>
+        <input id="role-age" type="number" min="1" max="120" value="25">
+      </div>
+      <div>
+        <label for="role-volume">Volume</label>
+        <input id="role-volume" type="range" min="0" max="100" value="50">
+        <span id="volume-value">50</span>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Subscribe options (checkbox role)</legend>
+      <label><input type="checkbox" id="cb-newsletter"> Subscribe to newsletter</label>
+      <label><input type="checkbox" id="cb-offers" checked> Receive special offers</label>
+      <label><input type="checkbox" id="cb-updates"> Product updates</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Gender (radio role)</legend>
+      <label><input type="radio" name="gender" value="male"> Male</label>
+      <label><input type="radio" name="gender" value="female"> Female</label>
+      <label><input type="radio" name="gender" value="other"> Other</label>
+    </fieldset>
+
+    <div class="grid">
+      <div>
+        <label for="country-select">Country</label>
+        <select id="country-select">
+          <option value="">Select a country</option>
+          <option>Pakistan</option><option>United States</option><option>United Kingdom</option>
+          <option>United Arab Emirates</option><option>India</option><option>Canada</option>
+        </select>
+      </div>
+      <div>
+        <label for="fruit-listbox">Favourite Fruit (listbox)</label>
+        <select id="fruit-listbox" size="4">
+          <option>Apple</option><option>Banana</option><option>Mango</option><option>Orange</option><option>Grapes</option>
+        </select>
+      </div>
+    </div>
+
+    <h3>List &amp; List Items</h3>
+    <ul aria-label="Shopping list">
+      <li>Milk</li><li>Bread</li><li>Eggs</li><li>Butter</li><li>Cheese</li>
+    </ul>
+    <ol aria-label="Steps">
+      <li>Open the app</li><li>Login to your account</li><li>Place an order</li>
+    </ol>
+
+    <h3>Table</h3>
+    <table>
+      <caption>Employee Directory</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">City</th></tr></thead>
+      <tbody>
+        <tr><td>Ali Khan</td><td>QA Engineer</td><td>Lahore</td></tr>
+        <tr><td>Sara Ahmed</td><td>Developer</td><td>Karachi</td></tr>
+        <tr><td>Noman Shahid</td><td>SQA Engineer</td><td>Rahim Yar Khan</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Tabs, Dialog, Alert &amp; Searchbox</h3>
+    <div class="row">
+      <label for="site-search" class="sr-only">Search the site</label>
+      <input id="site-search" type="search" placeholder="Search products..." aria-label="Search">
+      <button type="button" id="open-dialog-btn">Open Dialog</button>
+      <button type="button" id="show-alert-btn">Show Alert Banner</button>
+      <button type="button" id="js-alert-btn">Trigger JS Alert</button>
+    </div>
+    <div id="alert-banner" role="alert" hidden>⚠️ This is an important alert message!</div>
+
+    <div role="tablist" aria-label="Product info tabs" class="tabs">
+      <button role="tab" aria-selected="true" data-tab="desc" id="tab-desc">Description</button>
+      <button role="tab" aria-selected="false" data-tab="specs" id="tab-specs">Specifications</button>
+      <button role="tab" aria-selected="false" data-tab="reviews" id="tab-reviews">Reviews</button>
+    </div>
+    <div role="tabpanel" id="panel-desc">This product has an amazing description for testing tabs.</div>
+    <div role="tabpanel" id="panel-specs" hidden>Weight: 500g, Color: Blue, Material: Plastic</div>
+    <div role="tabpanel" id="panel-reviews" hidden>★★★★★ Excellent product, highly recommended!</div>
+
+    <dialog id="sample-dialog" aria-labelledby="dialog-title">
+      <h3 id="dialog-title">Sample Dialog Title</h3>
+      <p>This is a dialog window for getByRole('dialog') practice.</p>
+      <label for="dialog-input">Dialog Input</label>
+      <input id="dialog-input" type="text" placeholder="Type inside dialog">
+      <div class="row"><button type="button" id="dialog-close-btn">Close Dialog</button>
+      <button type="button" id="dialog-confirm-btn">Confirm</button></div>
+      <p id="dialog-result"></p>
+    </dialog>
+
+    <h3>Other Roles</h3>
+    <div class="row">
+      <article><h4>Article Title Example</h4><p>An article element has role <code>article</code>.</p></article>
+    </div>
+    <label for="upload-file">Upload File</label>
+    <input id="upload-file" type="file">
+    <label for="fav-color">Favourite Color</label>
+    <input id="fav-color" type="color" value="#2563eb">
+    <label for="dob-role">Date of Birth</label>
+    <input id="dob-role" type="date">
+    <progress value="70" max="100" aria-label="Upload progress">70%</progress>
+    <span>Progress bar role above (70%)</span>
+  </section>
+
+  <!-- 2. getByText -->
+  <section id="text" class="card" aria-labelledby="text-heading">
+    <h2 id="text-heading">2. getByText() — by text content</h2>
+    <p class="hint"><code>page.getByText('Welcome back')</code> · <code>page.getByText(/welcome/i)</code> · <code>page.getByText('Submit', { exact: true })</code></p>
+    <p>Welcome back, tester!</p>
+    <p>Your order has been placed successfully.</p>
+    <p>Order ID: <span>ORD-12345</span></p>
+    <div class="row"><span class="badge">In Stock</span><span class="badge danger">Out of Stock</span><span class="badge">Free Shipping</span></div>
+    <p>Price: $49.99 <s>$79.99</s> — You save 38% today only!</p>
+    <button type="button" id="add-cart-btn">Add to Cart</button>
+    <button type="button" id="add-cart-exact-btn">Add to Cart Now</button>
+    <p id="cart-result" aria-live="polite">Cart is empty</p>
+    <div><p>Nested text example: <span>Hello <strong>Playwright World</strong> from Pakistan</span></p></div>
+    <p>Submit</p><p>Submit Order</p><p class="small">Use exact:true to match only “Submit”.</p>
+  </section>
+
+  <!-- 3. getByLabel -->
+  <section id="label" class="card" aria-labelledby="label-heading">
+    <h2 id="label-heading">3. getByLabel() — by associated label</h2>
+    <p class="hint"><code>page.getByLabel('Username')</code> · works with <code>&lt;label for&gt;</code>, wrapping labels, and <code>aria-label</code></p>
+    <form id="login-form">
+      <div class="grid">
+        <div><label for="username">Username</label><input id="username" type="text" autocomplete="username"></div>
+        <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+        <div><label for="birthdate">Birth date</label><input id="birthdate" type="date"></div>
+        <div><label>Full Name (wrapping label) <input type="text" name="fullname-wrap"></label></div>
+        <div><label for="remember">Remember me</label><input id="remember" type="checkbox"></div>
+        <div><label for="account-type">Account Type</label>
+          <select id="account-type"><option>Personal</option><option>Business</option><option>Enterprise</option></select></div>
+      </div>
+      <div class="row">
+        <input type="text" aria-label="Coupon Code" placeholder="Aria-label example">
+        <button type="submit">Sign In</button>
+        <button type="button" id="forgot-btn">Forgot Password?</button>
+      </div>
+      <p id="login-result" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- 4. getByPlaceholder -->
+  <section id="placeholder" class="card" aria-labelledby="placeholder-heading">
+    <h2 id="placeholder-heading">4. getByPlaceholder() — by placeholder</h2>
+    <p class="hint"><code>page.getByPlaceholder('name@example.com')</code></p>
+    <div class="grid">
+      <input type="email" placeholder="name@example.com" aria-label="Email placeholder example">
+      <input type="text" placeholder="Enter your first name">
+      <input type="text" placeholder="Enter your last name">
+      <input type="tel" placeholder="+92 300 1234567">
+      <input type="search" placeholder="Search for products, brands and more">
+      <input type="password" placeholder="Enter 8 character password">
+      <input type="text" placeholder="City, State or ZIP">
+    </div>
+    <label for="bio">Your Bio</label>
+    <textarea id="bio" rows="3" placeholder="Tell us about yourself..."></textarea>
+    <button type="button" id="placeholder-submit">Submit Details</button>
+    <p id="placeholder-result" aria-live="polite"></p>
+  </section>
+
+  <!-- 5. getByAltText -->
+  <section id="alttext" class="card" aria-labelledby="alt-heading">
+    <h2 id="alt-heading">5. getByAltText() — by image alt text</h2>
+    <p class="hint"><code>page.getByAltText('Playwright logo')</code> — alt text is on <code>&lt;img&gt;</code> elements</p>
+    <div class="images">
+      <figure>
+        <img alt="Playwright logo" width="180" height="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Crect width='100%25' height='100%25' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' font-size='36' fill='white' text-anchor='middle' font-family='Arial'%3EPlaywright%3C/text%3E%3C/svg%3E">
+        <figcaption>alt="Playwright logo"</figcaption>
+      </figure>
+      <figure>
+        <img alt="Company logo - blue mountain" width="180" height="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Crect width='100%25' height='100%25' fill='%23059669'/%3E%3Ctext x='50%25' y='55%25' font-size='30' fill='white' text-anchor='middle' font-family='Arial'%3EMountain Co%3C/text%3E%3C/svg%3E">
+        <figcaption>alt="Company logo - blue mountain"</figcaption>
+      </figure>
+      <figure>
+        <img alt="Red sports car on road" width="180" height="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Crect width='100%25' height='100%25' fill='%23dc2626'/%3E%3Ctext x='50%25' y='55%25' font-size='32' fill='white' text-anchor='middle' font-family='Arial'%3ERed Car%3C/text%3E%3C/svg%3E">
+        <figcaption>alt="Red sports car on road"</figcaption>
+      </figure>
+      <figure>
+        <img alt="User profile avatar" width="180" height="120" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240'%3E%3Crect width='100%25' height='100%25' fill='%237c3aed'/%3E%3Ccircle cx='180' cy='95' r='38' fill='white'/%3E%3Ctext x='50%25' y='82%25' font-size='26' fill='white' text-anchor='middle' font-family='Arial'%3EAvatar%3C/text%3E%3C/svg%3E">
+        <figcaption>alt="User profile avatar"</figcaption>
+      </figure>
+    </div>
+    <input type="image" alt="Submit search button" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Crect width='100%25' height='100%25' fill='%23111'/%3E%3Ctext x='50%25' y='60%25' font-size='16' fill='white' text-anchor='middle'%3ESearch%3C/text%3E%3C/svg%3E">
+  </section>
+
+  <!-- 6. getByTitle -->
+  <section id="title" class="card" aria-labelledby="title-heading">
+    <h2 id="title-heading">6. getByTitle() — by title attribute</h2>
+    <p class="hint"><code>page.getByTitle('Home page')</code> — hover these elements to see the tooltip</p>
+    <div class="row">
+      <a href="#title" title="Home page">🏠 Home Icon Link</a>
+      <span title="Settings gear icon">⚙️ Settings</span>
+      <button type="button" title="Print this page" id="print-btn">🖨️ Print</button>
+      <span title="Help and support information">❓ Help</span>
+      <abbr title="World Health Organization">WHO</abbr>
+      <input type="text" title="Enter promo code here" placeholder="Promo (hover me)" aria-label="Promo code">
+    </div>
+    <p id="print-result" aria-live="polite"></p>
+  </section>
+
+  <!-- 7. getByTestId -->
+  <section id="testid" class="card" aria-labelledby="testid-heading">
+    <h2 id="testid-heading">7. getByTestId() — by data-testid</h2>
+    <p class="hint"><code>page.getByTestId('login-button')</code> · default attribute is <code>data-testid</code></p>
+
+    <div data-testid="user-card" class="user-card">
+      <h3 data-testid="user-name">Muhammad Noman Shahid</h3>
+      <p data-testid="user-role">SQA Engineer</p>
+      <p data-testid="user-email">noman@example.com</p>
+      <button type="button" data-testid="edit-profile-button">Edit Profile</button>
+      <button type="button" data-testid="delete-user-button">Delete User</button>
+      <p id="testid-result" aria-live="polite"></p>
+    </div>
+
+    <div class="row">
+      <input data-testid="search-input" type="text" placeholder="Search with testid">
+      <button type="button" data-testid="search-button">Search</button>
+      <span data-testid="search-result-count">0 results</span>
+    </div>
+
+    <h3>Todo List (perfect testid practice)</h3>
+    <div class="row">
+      <input data-testid="todo-input" type="text" placeholder="Add a new todo">
+      <button type="button" data-testid="add-todo-button">Add Todo</button>
+    </div>
+    <ul data-testid="todo-list">
+      <li data-testid="todo-item">Learn Playwright <button type="button" data-testid="delete-todo-1">Delete</button></li>
+      <li data-testid="todo-item">Practice locators <button type="button" data-testid="delete-todo-2">Delete</button></li>
+    </ul>
+
+    <h3>Counter</h3>
+    <div class="row">
+      <button type="button" data-testid="decrement-button">-</button>
+      <span data-testid="counter-value">0</span>
+      <button type="button" data-testid="increment-button">+</button>
+    </div>
+
+    <p>Custom attribute example: this element uses <code>data-pw="custom-id"</code> — configure it with <code>selectors.setTestIdAttribute('data-pw')</code></p>
+    <div data-pw="custom-id">Custom Test ID Element</div>
+  </section>
+
+  <!-- 8. Combined / E-commerce practice -->
+  <section class="card" aria-labelledby="shop-heading">
+    <h2 id="shop-heading">Bonus: Mini Shop — combine all locators</h2>
+    <div class="grid">
+      <article class="product" data-testid="product-card">
+        <img alt="Wireless headphones product photo" width="160" height="100" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='100%25' height='100%25' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='55%25' font-size='28' fill='white' text-anchor='middle'%3EHeadphones%3C/text%3E%3C/svg%3E">
+        <h3>Wireless Headphones</h3><p>$59.99</p>
+        <label>Qty <input type="number" value="1" min="1" aria-label="Quantity for Wireless Headphones"></label>
+        <button type="button" class="buy-btn">Buy Headphones</button>
+      </article>
+      <article class="product" data-testid="product-card">
+        <img alt="Smart watch product photo" width="160" height="100" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='100%25' height='100%25' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='55%25' font-size='28' fill='white' text-anchor='middle'%3ESmart Watch%3C/text%3E%3C/svg%3E">
+        <h3>Smart Watch</h3><p>$129.99</p>
+        <label>Qty <input type="number" value="1" min="1" aria-label="Quantity for Smart Watch"></label>
+        <button type="button" class="buy-btn">Buy Watch</button>
+      </article>
+    </div>
+    <p id="shop-result" aria-live="polite"></p>
+  </section>
+
+  <!-- Tasks -->
+  <section id="tasks" class="card">
+    <h2>Practice Tasks — try writing these tests</h2>
+    <ol class="tasks">
+      <li>Click <strong>Click Me</strong> using getByRole and assert “You clicked the button!” appears.</li>
+      <li>Fill <strong>Your Name</strong> and <strong>Email Address</strong> using getByLabel.</li>
+      <li>Check <strong>Subscribe to newsletter</strong> checkbox using getByLabel.</li>
+      <li>Select <strong>Pakistan</strong> from Country using getByLabel('Country').</li>
+      <li>Fill the email input using getByPlaceholder('name@example.com').</li>
+      <li>Assert the image with getByAltText('Playwright logo') is visible.</li>
+      <li>Click the element with getByTitle('Print this page').</li>
+      <li>Login: fill Username + Password (getByLabel) and click Sign In (getByRole) — assert success message.</li>
+      <li>Todo: add a new todo using data-testid locators, assert it appears, then delete it.</li>
+      <li>Counter: click + 3 times using getByTestId('increment-button'), assert counter-value is “3”.</li>
+      <li>Tabs: click Specifications tab (getByRole tab) and assert the specs panel text.</li>
+      <li>Dialog: open dialog, fill Dialog Input, click Confirm, close it.</li>
+      <li>Table: assert the row containing “Noman Shahid” has “SQA Engineer”.</li>
+      <li>Text: assert getByText('Welcome back, tester!') and exact getByText('Submit', {exact:true}).</li>
+    </ol>
+    <p>Full copy-paste test file is in the repo: <code>examples/locators.spec.ts</code></p>
+  </section>
+</main>
+
+<footer>
+  <p>Playwright Locators Practice Playground — built for SQA practice. Not a real shop / login (all client-side demo).</p>
+  <nav aria-label="Footer"><a href="#role">Back to top</a></nav>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
